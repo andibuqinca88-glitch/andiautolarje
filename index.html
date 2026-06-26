@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autolarja ANDI | Shkëlqim dhe Kujdes për Makinën Tuaj</title>
+    <style>
+        /* RESET & VARIABLAT KRYESORE */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --ngjyra-kryesore: #007bff; /* Blu moderne */
+            --ngjyra-erret: #11141a; /* Sfondi i errët */
+            --ngjyra-kortezi: #1e232d; /* Karta dhe seksione */
+            --ngjyra-tekst: #ffffff;
+            --ngjyra-tekst-gri: #a0aec0;
+        }
+
+        body {
+            background-color: var(--ngjyra-erret);
+            color: var(--ngjyra-tekst);
+            line-height: 1.6;
+        }
+
+        /* NAVIGACIONI (MENUJA) */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(17, 20, 26, 0.95);
+            padding: 20px 10px;
+            z-index: 1000;
+            border-bottom: 1px solid #2d3748;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--ngjyra-tekst);
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--ngjyra-kryesore);
+        }
+
+        .menu a {
+            color: var(--ngjyra-tekst-gri);
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .menu a:hover {
+            color: var(--ngjyra-kryesore);
+        }
+
+        /* SEKSIONI KRYESOR (HERO) */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+            background: linear-gradient(rgba(17, 20, 26, 0.8), rgba(17, 20, 26, 0.9)), 
+                        url('https://images.unsplash.com/photo-1607860108855-64acf2078ed9?q=80&w=1200') no-repeat center center/cover;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            color: var(--ngjyra-tekst-gri);
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--ngjyra-kryesore);
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        /* SEKSIONET E PËRGJITHSHME */
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--ngjyra-kryesore);
+            margin: 10px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        /* SHËRBIMET */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--ngjyra-kortezi);
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #2d3748;
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--ngjyra-kryesore);
+        }
+
+        .service-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .service-card p {
+            color: var(--ngjyra-tekst-gri);
+            font-size: 14px;
+        }
+
+        /* ÇMIMET */
+        .price-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .price-card {
+            background-color: var(--ngjyra-kortezi);
+            padding: 40px 30px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #2d3748;
+            position: relative;
+        }
+
+        .price-card.popular {
+            border-color: var(--ngjyra-kryesore);
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--ngjyra-kryesore);
+            color: white;
+            padding: 3px 10px;
+            font-size: 12px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .price {
+            font-size: 36px;
+            font-weight: bold;
+            color: var(--ngjyra-kryesore);
+            margin: 20px 0;
+        }
+
+        .price-card ul {
+            list-style: none;
+            margin-bottom: 30px;
+            color: var(--ngjyra-tekst-gri);
+        }
+
+        .price-card ul li {
+            margin-bottom: 10px;
+        }
+
+        /* KONTAKTI & REZERVIMET */
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+            background-color: var(--ngjyra-kortezi);
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid #2d3748;
+        }
+
+        .contact-info, .contact-form {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .contact-info h3, .contact-form h3 {
+            margin-bottom: 20px;
+        }
+
+        .info-item {
+            margin-bottom: 20px;
+        }
+
+        .info-item p strong {
+            color: var(--ngjyra-kryesore);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--ngjyra-erret);
+            border: 1px solid #2d3748;
+            color: white;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--ngjyra-kryesore);
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #0b0d11;
+            text-align: center;
+            padding: 30px;
+            color: var(--ngjyra-tekst-gri);
+            font-size: 14px;
+            border-top: 1px solid #2d3748;
+        }
+
+        /* RESPONSIVE (CELULARËT) */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .menu {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+            .menu a {
+                margin-left: 0;
+                padding: 5px 10px;
+            }
+            .hero-content h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGACIONI -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">AUTOLARJA <span>ANDI</span></div>
+            <nav class="menu">
+                <a href="#kreu">Kreu</a>
+                <a href="#sherbimet">Shërbimet</a>
+                <a href="#cmimet">Çmimet</a>
+                <a href="#kontakti">Kontakt</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- KREU (HERO) -->
+    <section id="kreu" class="hero">
+        <div class="hero-content">
+            <h1>Kujdes Profesional për Makinen Tuaj</h1>
+            <p>Ne ofrojmë larje të detajuar, pastrim kimik dhe trajtim profesional që makina juaj të shkëlqejë si ditën e parë.</p>
+            <a href="#kontakti" class="btn">Rezervo Terminin</a>
+        </div>
+    </section>
+
+    <!-- SHËRBIMET -->
+    <section id="sherbimet">
+        <h2 class="section-title">Shërbimet Tona</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🧽</div>
+                <h3>Larje e Jashtme</h3>
+                <p>Larje me shkumë aktive, pastrim i disqeve dhe tharje e detajuar me peshqirë mikrofibër.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🧹</div>
+                <h3>Pastrim i Brendshëm</h3>
+                <p>Thithje e pluhurit në detaje, pastrim i kroskotit, xhamave dhe aromatizim i ambientit.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">✨</div>
+                <h3>Pastrim Kimik</h3>
+                <p>Larje e thellë e ulëseve, tavanit dhe tepihave me makineri profesionale për largimin e njollave.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ÇMIMET -->
+    <section id="cmimet">
+        <h2 class="section-title">Paketat e Çmimeve</h2>
+        <div class="price-grid">
+            <div class="price-card">
+                <h3>Larje Standard</h3>
+                <div class="price">5€</div>
+                <ul>
+                    <li>Larje e jashtme</li>
+                    <li>Fshirje e brendshme</li>
+                    <li>Gomat me shkëlqim</li>
+                </ul>
+                <a href="#kontakti" class="btn">Zgjidh</a>
+            </div>
+            <div class="price-card popular">
+                <div class="badge">Më e Populluara</div>
+                <h3>Larje Premium</h3>
+                <div class="price">10€</div>
+                <ul>
+                    <li>Larje Standard + Wax (Dyllë)</li>
+                    <li>Pastrim i thellë i tepihave</li>
+                    <li>Dezinfektim i AC</li>
+                </ul>
+                <a href="#kontakti" class="btn">Zgjidh</a>
+            </div>
+            <div class="price-card">
+                <h3>Pastrim Kimik</h3>
+                <div class="price">40€</div>
+                <ul>
+                    <li>Larje e plotë e ulëseve</li>
+                    <li>Pastrim i tavanit & dyshemesë</li>
+                    <li>Kujdes për lëkurën/mbrojtje</li>
+                </ul>
+                <a href="#kontakti" class="btn">Zgjidh</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- KONTAKTI -->
+    <section id="kontakti">
+        <h2 class="section-title">Na Kontaktoni</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Lokacioni dhe Orari</h3>
+                <div class="info-item">
+                    <p><strong>Adresa:</strong> Rruga Kryesore, Qyteti Juaj</p>
+                </div>
+                <div class="info-item">
+                    <p><strong>Telefoni:</strong> +383 4X XXX XXX / +355 6X XXX XXX</p>
+                </div>
+                <div class="info-item">
+                    <p><strong>Orari:</strong> Hënë - Shtunë: 08:00 - 20:00</p>
+                </div>
+            </div>
+            <div class="contact-form">
+                <h3>Dërgo Mesazh / Rezervo</h3>
+                <form action="#" method="POST">
+                    <div class="form-group">
+                        <input type="text" placeholder="Emri Juaj" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" placeholder="Numri i Telefonit" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea rows="4" placeholder="Zgjidhni shërbimin ose shkruani mesazhin tuaj..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn" style="border: none; width: 100%; cursor: pointer;">Dërgo</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 AUTOLARJA ANDI. Të gjitha të drejtat e rezervuara.</p>
+    </footer>
+
+</body>
+</html>
